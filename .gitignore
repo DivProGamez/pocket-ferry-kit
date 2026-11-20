@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Vitest cache
+.vitest/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+*.swp
+*.swo
+
+# Local env
+.env.local
+.env.*.local
+
+# Explicitly keep .kiro/ (required by Kiroween rules)
+!.kiro/
+
+# Opus: assembled static site (rebuild with `npm run site`) and E2E scratch
+site/
+e2e-output/
+
+# Raw local test/console logs (contain absolute local paths). Summaries live in docs/.
+/npm-install.log
+/test-results.*
+/test-run.log
+/vitest*.txt
+
+# AI-generated design mockups: kept privately outside the repo (rights unconfirmed).
+/Screen App/**/*.png

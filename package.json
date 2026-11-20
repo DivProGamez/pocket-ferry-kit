@@ -1,0 +1,38 @@
+{
+  "name": "pocket-ferry-kit",
+  "private": true,
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Offline-first sync kit: carry your changes across the dead zone.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run --reporter=verbose",
+    "test:watch": "vitest --reporter=verbose",
+    "lint": "eslint .",
+    "clean": "npm run clean --workspaces --if-present",
+    "dev:tools": "npm run dev -w @pocket-ferry/tool-library",
+    "dev:notes": "npm run dev -w @pocket-ferry/field-notes",
+    "site": "npm run build && node scripts/assemble-site.mjs",
+    "serve": "node scripts/serve-site.mjs 4173",
+    "measure": "vite-node scripts/measure-transport.ts",
+    "e2e": "node scripts/e2e.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/node": "^22.9.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "eslint": "^9.15.0",
+    "fake-indexeddb": "^6.2.8",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.15.0",
+    "vite": "^6.0.1",
+    "vitest": "^2.1.6"
+  }
+}

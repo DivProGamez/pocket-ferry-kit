@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Protocol compatibility tests on save",
+      "trigger": "PostFileSave",
+      "description": "Runs the transport QR tests when bundle, hello, or frame format files are saved.",
+      "matcher": "(bundle|hello|frame)\\.(ts|js)$",
+      "action": {
+        "type": "command",
+        "command": "Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; node_modules\\.bin\\vitest.cmd run --reporter=verbose --project=@pocket-ferry/ferry-transport-qr 2>&1"
+      }
+    }
+  ]
+}

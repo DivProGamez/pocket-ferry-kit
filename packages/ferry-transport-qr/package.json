@@ -1,0 +1,26 @@
+{
+  "name": "@pocket-ferry/ferry-transport-qr",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --reporter=verbose",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "luby-transform": "^0.3.0",
+    "qr": "^0.7.2"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2",
+    "vitest": "^2.1.6",
+    "@pocket-ferry/ferry-core": "*"
+  }
+}

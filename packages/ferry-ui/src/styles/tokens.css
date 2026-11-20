@@ -1,0 +1,261 @@
+/*
+ * Pocket Ferry Kit — semantic design tokens (Opus).
+ * One component system, two palettes: Dark "Neon Maritime" and Light "Coastal".
+ * Values started from docs/design/DUAL-THEME-LANDSCAPE-DESIGN-SYSTEM.md and were
+ * adjusted by eye against the reference PNGs and for WCAG AA text contrast.
+ * They are NOT pixel-sampled from the mockups.
+ */
+
+:root {
+  /* Spacing — 8px rhythm (4px half-steps for tight UI) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* Radii */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* Type */
+  --font-sans: 'Inter Variable', 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
+  --fs-hero: clamp(34px, 3.4vw, 52px);
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --rail-w: 76px;
+  --topbar-h: 64px;
+  --content-max: 1480px;
+  --touch: 44px;
+  --focus-w: 2px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+}
+
+/* ─── Dark · Neon Maritime ───────────────────────────────────────────────── */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #031326;
+  --bg-deep: #020c19;
+  --surface: #08253e;
+  --surface-glass: rgba(8, 37, 62, 0.72);
+  --surface-strong: #0f3754;
+  --surface-sunken: #051a30;
+  --text: #f5f9ff;
+  --text-muted: #9fbdd0;
+  --text-subtle: #7f9db2;
+  --border: #1b5274;
+  --border-soft: rgba(27, 82, 116, 0.55);
+
+  --accent: #00e8f5;
+  --accent-strong: #00c3d4;
+  --accent-ink: #031326; /* text on accent fills */
+  --accent-soft: rgba(0, 232, 245, 0.12);
+  --accent-2: #8e45f6;
+  --accent-2-soft: rgba(142, 69, 246, 0.18);
+  --accent-2-text: #c3a3ff;
+
+  --success: #1ce1c4;
+  --success-soft: rgba(28, 225, 196, 0.14);
+  --warning: #f6b94b;
+  --warning-soft: rgba(246, 185, 75, 0.15);
+  --danger: #ff607a;
+  --danger-soft: rgba(255, 96, 122, 0.14);
+  --info: #6cb8ff;
+  --info-soft: rgba(108, 184, 255, 0.14);
+
+  --btn-primary-bg: linear-gradient(100deg, #00e8f5 0%, #43c8f7 45%, #a57bff 100%);
+  --btn-primary-ink: #031326;
+  --btn-primary-glow: 0 0 0 1px rgba(0, 232, 245, 0.35), 0 8px 28px -6px rgba(0, 232, 245, 0.45),
+    0 8px 30px -10px rgba(142, 69, 246, 0.55);
+  --btn-secondary-bg: rgba(15, 55, 84, 0.7);
+  --btn-cta-alt-bg: linear-gradient(100deg, #8e45f6, #b06cff);
+  --btn-cta-alt-ink: #ffffff;
+
+  --tile-send: linear-gradient(145deg, rgba(0, 232, 245, 0.28), rgba(0, 151, 178, 0.18));
+  --tile-receive: linear-gradient(145deg, rgba(142, 69, 246, 0.45), rgba(98, 47, 190, 0.3));
+  --tile-tools: linear-gradient(145deg, rgba(0, 232, 245, 0.22), rgba(8, 37, 62, 0.4));
+  --tile-notes: linear-gradient(145deg, rgba(142, 69, 246, 0.38), rgba(8, 37, 62, 0.4));
+  --tile-icon-send: #7ff6ff;
+  --tile-icon-receive: #ffffff;
+  --tile-icon-tools: #4ff1ff;
+  --tile-icon-notes: #ffffff;
+
+  --card-border: 1px solid var(--border-soft);
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  --card-hover-border: rgba(0, 232, 245, 0.55);
+  --card-hover-glow: 0 0 0 1px rgba(0, 232, 245, 0.25), 0 12px 36px -18px rgba(0, 232, 245, 0.45);
+  --focus-ring: 0 0 0 var(--focus-w) var(--bg), 0 0 0 calc(var(--focus-w) * 2) var(--accent),
+    0 0 18px 2px rgba(0, 232, 245, 0.45);
+
+  --nav-active-bg: linear-gradient(90deg, rgba(0, 232, 245, 0.18), rgba(142, 69, 246, 0.14));
+  --nav-active-text: #ffffff;
+  --nav-active-bar: var(--accent);
+
+  --scrollbar: #1b5274;
+  --scrollbar-hover: #2a6d95;
+  --overlay: rgba(1, 8, 18, 0.72);
+  --app-bg: radial-gradient(1200px 600px at 85% -10%, rgba(142, 69, 246, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 10% 0%, rgba(0, 232, 245, 0.1), transparent 60%), var(--bg);
+
+  /* Illustration palette */
+  --ill-sky-top: #020a1c;
+  --ill-sky-mid: #0b1f4a;
+  --ill-sky-bottom: #1b2a6b;
+  --ill-aurora-1: #19f5c5;
+  --ill-aurora-2: #00d9ff;
+  --ill-aurora-3: #9b4dff;
+  --ill-aurora-opacity: 0.85;
+  --ill-star-opacity: 0.9;
+  --ill-cloud-opacity: 0;
+  --ill-mount-far: #1d2f6e;
+  --ill-mount-mid: #13235a;
+  --ill-mount-near: #0a1840;
+  --ill-snow: #2c4a8c;
+  --ill-sea-top: #0b1f4f;
+  --ill-sea-bottom: #020c1f;
+  --ill-sea-glint: #31e8ff;
+  --ill-hull: #f2f7ff;
+  --ill-hull-stripe: #00e8f5;
+  --ill-cabin: #d9e6f5;
+  --ill-window: #33f0ff;
+  --ill-window-glow: 0.9;
+  --ill-funnel: #0c2a4d;
+  --ill-lighthouse: #dfe8f5;
+  --ill-lighthouse-band: #ff5a6e;
+  --ill-lamp: #ff6b6b;
+  --ill-beam-opacity: 0.35;
+  --ill-rock: #0a1530;
+  --ill-wake: #6ff6ff;
+}
+
+/* ─── Light · Coastal ────────────────────────────────────────────────────── */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f9fc;
+  --bg-deep: #eaf1f6;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --surface-strong: #e9f3f8;
+  --surface-sunken: #f0f5f9;
+  --text: #102d3e;
+  --text-muted: #526675;
+  --text-subtle: #5a6d7d;
+  --border: #d3e1e9;
+  --border-soft: #e1ebf1;
+
+  --accent: #0a7189;
+  --accent-strong: #085c70;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(10, 113, 137, 0.1);
+  --accent-2: #e66e5e;
+  --accent-2-soft: rgba(230, 110, 94, 0.14);
+  --accent-2-text: #b4483a;
+
+  --success: #167a69;
+  --success-soft: rgba(22, 122, 105, 0.12);
+  --warning: #925c10;
+  --warning-soft: rgba(214, 150, 46, 0.16);
+  --danger: #ba4656;
+  --danger-soft: rgba(186, 70, 86, 0.12);
+  --info: #2f6db0;
+  --info-soft: rgba(47, 109, 176, 0.12);
+
+  --btn-primary-bg: linear-gradient(180deg, #0d7d96 0%, #0a6a80 100%);
+  --btn-primary-ink: #ffffff;
+  --btn-primary-glow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 18px -8px rgba(10, 113, 137, 0.6);
+  --btn-secondary-bg: #ffffff;
+  --btn-cta-alt-bg: linear-gradient(180deg, #d4604f, #c24e3e);
+  --btn-cta-alt-ink: #ffffff;
+
+  --tile-send: linear-gradient(145deg, #0c6f87, #0a5a6e);
+  --tile-receive: linear-gradient(145deg, #f08b7c, #e0685a);
+  --tile-tools: linear-gradient(145deg, #e3f0f6, #cfe4ee);
+  --tile-notes: linear-gradient(145deg, #e3f0f6, #cfe4ee);
+  --tile-icon-send: #ffffff;
+  --tile-icon-receive: #ffffff;
+  --tile-icon-tools: #0a7189;
+  --tile-icon-notes: #0a7189;
+
+  --card-border: 1px solid var(--border);
+  --card-shadow: 0 1px 2px rgba(16, 45, 62, 0.04), 0 10px 28px -18px rgba(16, 45, 62, 0.28);
+  --card-hover-border: #9cc7d6;
+  --card-hover-glow: 0 1px 2px rgba(16, 45, 62, 0.05), 0 16px 34px -18px rgba(10, 113, 137, 0.38);
+  --focus-ring: 0 0 0 var(--focus-w) #ffffff, 0 0 0 calc(var(--focus-w) * 2) #0a7189;
+
+  --nav-active-bg: #0a6a80;
+  --nav-active-text: #ffffff;
+  --nav-active-bar: transparent;
+
+  --scrollbar: #c3d6e1;
+  --scrollbar-hover: #9fbccc;
+  --overlay: rgba(16, 45, 62, 0.42);
+  --app-bg: radial-gradient(1000px 520px at 80% -12%, rgba(167, 213, 230, 0.45), transparent 60%), var(--bg);
+
+  --ill-sky-top: #cfe6f2;
+  --ill-sky-mid: #e6f2f8;
+  --ill-sky-bottom: #f7fbfd;
+  --ill-aurora-1: #ffffff;
+  --ill-aurora-2: #ffffff;
+  --ill-aurora-3: #ffffff;
+  --ill-aurora-opacity: 0;
+  --ill-star-opacity: 0;
+  --ill-cloud-opacity: 0.9;
+  --ill-mount-far: #b9cfdd;
+  --ill-mount-mid: #8fb0c4;
+  --ill-mount-near: #5f8197;
+  --ill-snow: #ffffff;
+  --ill-sea-top: #a9cfdf;
+  --ill-sea-bottom: #6ea7bf;
+  --ill-sea-glint: #ffffff;
+  --ill-hull: #12384f;
+  --ill-hull-stripe: #e66e5e;
+  --ill-cabin: #ffffff;
+  --ill-window: #1b4f68;
+  --ill-window-glow: 0;
+  --ill-funnel: #12384f;
+  --ill-lighthouse: #ffffff;
+  --ill-lighthouse-band: #d9574a;
+  --ill-lamp: #ffd27a;
+  --ill-beam-opacity: 0;
+  --ill-rock: #6d7f6a;
+  --ill-wake: #ffffff;
+}
+
+/* Reduced motion: user setting or OS preference */
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='allow']) *,
+  :root:not([data-motion='allow']) *::before,
+  :root:not([data-motion='allow']) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

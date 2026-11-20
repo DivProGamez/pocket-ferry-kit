@@ -1,0 +1,196 @@
+{
+  "generatedAt": "2026-11-21T00:46:46.562Z",
+  "base": "http://localhost:4173",
+  "browser": "msedge 158.0.4370.33 (headless, playwright-core)",
+  "node": "v24.11.0",
+  "durationSec": 131,
+  "counts": {
+    "pass": 25,
+    "fail": 0,
+    "blocked": 1
+  },
+  "results": [
+    {
+      "id": "E01",
+      "name": "Splash: supplied artwork, loading bar fills over 6 s, real start-up steps, then the shell",
+      "status": "PASS",
+      "ms": 7062,
+      "evidence": "image 1672×941; 47% at ~2.5 s; gone after 6.8 s; steps: Opening storage on this device — IndexedDB | Loading change history — 0 changes | Checking the QR engine — 13 ms | Prepa"
+    },
+    {
+      "id": "E02",
+      "name": "Offline copy becomes ready (service worker precache verified)",
+      "status": "PASS",
+      "ms": 269,
+      "evidence": "Quick status shows \"Offline copy: Ready\" (service worker confirmed every precached file)"
+    },
+    {
+      "id": "E03",
+      "name": "Theme: top-bar toggle switches instantly; persists across reload with route kept",
+      "status": "PASS",
+      "ms": 956,
+      "evidence": "dark via toggle → reload kept dark + #/tools; light via Settings; Field Notes app follows (shared origin preference)"
+    },
+    {
+      "id": "E04",
+      "name": "Theme: System follows the OS colour scheme",
+      "status": "PASS",
+      "ms": 503,
+      "evidence": "OS dark → dark, OS light → light"
+    },
+    {
+      "id": "E05",
+      "name": "Tool Library: add tools & borrowers, check out, lending again blocked, return",
+      "status": "PASS",
+      "ms": 2973,
+      "evidence": "Home card: 2 tools · 1 available · 1 on loan · 0 conflicts"
+    },
+    {
+      "id": "E06",
+      "name": "Persistence: data and loan history survive reload",
+      "status": "PASS",
+      "ms": 354,
+      "evidence": "3 loan-history entries after reload"
+    },
+    {
+      "id": "E07",
+      "name": "Two isolated profiles: A → B via PNG pixels of the real QR canvas; B imports exactly",
+      "status": "PASS",
+      "ms": 1245,
+      "evidence": "3 QR frame(s) → \"7 new changes · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes\""
+    },
+    {
+      "id": "E08",
+      "name": "Duplicate import of the same frames changes nothing",
+      "status": "PASS",
+      "ms": 223,
+      "evidence": "0 new changes · 7 already here · 0 conflicts need a decision · 0 waiting for earlier changes"
+    },
+    {
+      "id": "E09",
+      "name": "Interrupted scan: partial frames show real progress and import nothing",
+      "status": "PASS",
+      "ms": 1723,
+      "evidence": "1 of 6 blocks — nothing imported"
+    },
+    {
+      "id": "E10",
+      "name": "Incremental exchange: B → A then A sends only the new change to known device B",
+      "status": "PASS",
+      "ms": 2282,
+      "evidence": "B→A: \"1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes\"; A→B incremental: \"1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes\""
+    },
+    {
+      "id": "E11",
+      "name": "Double-lend conflict: detected on both, explicit decision, converges after exchange",
+      "status": "PASS",
+      "ms": 7337,
+      "evidence": "conflict on A & B; note required; resolved on A; after A→B (\"1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes\") both show \"On loan to Li\""
+    },
+    {
+      "id": "E12",
+      "name": "Field Notes: create, reload persistence, edit a field, history",
+      "status": "PASS",
+      "ms": 412,
+      "evidence": "created → reload → edited count → history shows the change"
+    },
+    {
+      "id": "E13",
+      "name": "Unsaved draft survives reload and a theme switch while editing",
+      "status": "PASS",
+      "ms": 457,
+      "evidence": "title kept across theme switch and reload, labelled as unsaved draft"
+    },
+    {
+      "id": "E14",
+      "name": "Field Notes reuse: A → B over QR pixels, then same-field conflict + combined value",
+      "status": "PASS",
+      "ms": 7488,
+      "evidence": "tags merged automatically; count conflict resolved to 11 on both devices"
+    },
+    {
+      "id": "E15",
+      "name": "Demo: simulated camera (canvas → captureStream → video → decoder) transfers between two DBs",
+      "status": "PASS",
+      "ms": 1333,
+      "evidence": "Data received and applied1 new change · 9 already here · 1 conflict needs a decision · 0 waiting for earlier changes"
+    },
+    {
+      "id": "E16",
+      "name": "Offline: reload with network disabled, edit, reload — app and data persist; no network used",
+      "status": "PASS",
+      "ms": 1952,
+      "evidence": "2 tools after offline reloads; 0 non-service-worker responses while offline"
+    },
+    {
+      "id": "E17",
+      "name": "Camera unavailable: clear message, fallbacks remain usable",
+      "status": "PASS",
+      "ms": 1253,
+      "evidence": "\"Camera permission was denied. Allow it in the site settings (the icon left of the address bar), then try again.\""
+    },
+    {
+      "id": "E18",
+      "name": "Camera available (fake device): permission granted, live frames reach the decoder (fake feed has no QR, so 0 reads is expected)",
+      "status": "PASS",
+      "ms": 9312,
+      "evidence": "Stop cameraDecoder: qr-js · 15 frames analysed · 0 QR reads"
+    },
+    {
+      "id": "E19",
+      "name": "Untrusted input: garbage frame text and non-QR images are rejected without import",
+      "status": "PASS",
+      "ms": 342,
+      "evidence": "garbage text → \"No new blocks\"; app icon PNG → \"no QR found\""
+    },
+    {
+      "id": "E20",
+      "name": "Keyboard: skip link, visible focus ring, Escape closes drawer, Ctrl+K search",
+      "status": "PASS",
+      "ms": 473,
+      "evidence": "skip link first; focus ring present; drawer focuses first field and closes on Escape; Ctrl+K focuses search"
+    },
+    {
+      "id": "E21",
+      "name": "Reduced motion: OS preference and Settings both disable UI animation",
+      "status": "PASS",
+      "ms": 406,
+      "evidence": "transition-duration under OS reduce = 1e-06s; Settings sets data-motion=reduce"
+    },
+    {
+      "id": "E22",
+      "name": "No horizontal overflow on every route at 1920×1080, 1280×720, 1440×900, 1024×768 and 390×844",
+      "status": "PASS",
+      "ms": 21781,
+      "evidence": "5 viewports × 13 routes"
+    },
+    {
+      "id": "E23",
+      "name": "Screenshots of the real app, both themes, key viewports",
+      "status": "PASS",
+      "ms": 59591,
+      "evidence": "84 screenshots written to docs/design/actual-screenshots/{dark,light}"
+    },
+    {
+      "id": "E24",
+      "name": "No requests to third-party origins during the whole run",
+      "status": "PASS",
+      "ms": 0,
+      "evidence": "0 external requests"
+    },
+    {
+      "id": "E25",
+      "name": "No uncaught page errors or console errors during the run",
+      "status": "PASS",
+      "ms": 0,
+      "evidence": "0 console errors (0 expected offline-mode network errors)"
+    },
+    {
+      "id": "B-real",
+      "name": "Real phone camera transfer (Kill Test B)",
+      "status": "BLOCKED",
+      "ms": 0,
+      "evidence": "No physical Android/iPhone available in this environment"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "tool-library", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "@pocket-ferry/tool-library", "--", "--port", "5173", "--strictPort"], "port": 5173 },
+    { "name": "field-notes", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "@pocket-ferry/field-notes", "--", "--port", "5174", "--strictPort"], "port": 5174 },
+    { "name": "site-preview", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve-site.mjs", "4173"], "port": 4173 }
+  ]
+}

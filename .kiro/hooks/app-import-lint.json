@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "App deep-import lint on save",
+      "trigger": "PostFileSave",
+      "description": "Lints apps/ for forbidden deep imports into kit package internals.",
+      "matcher": "^apps/",
+      "action": {
+        "type": "command",
+        "command": "Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; node_modules\\.bin\\eslint.cmd --no-error-on-unmatched-pattern apps/ 2>&1"
+      }
+    }
+  ]
+}

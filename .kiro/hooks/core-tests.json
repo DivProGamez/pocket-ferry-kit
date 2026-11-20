@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Core property tests on save",
+      "trigger": "PostFileSave",
+      "description": "Runs ferry-core unit and property tests whenever a source file under packages/ferry-core/src/ is saved.",
+      "matcher": "packages/ferry-core/src/",
+      "action": {
+        "type": "command",
+        "command": "Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; node_modules\\.bin\\vitest.cmd run --reporter=verbose --project=@pocket-ferry/ferry-core 2>&1"
+      }
+    }
+  ]
+}
