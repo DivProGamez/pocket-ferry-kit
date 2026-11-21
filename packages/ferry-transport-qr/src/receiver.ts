@@ -43,6 +43,8 @@ export interface AddFrameResult {
   status: ReceiverStatus;
   /** What happened to this specific frame. */
   frame?: 'new-block' | 'duplicate' | 'rejected' | 'ignored';
+  /** Why a frame was rejected (from the frame decoder or receiver limits). */
+  reason?: string;
 }
 
 export interface ReceiverStats {
@@ -50,6 +52,12 @@ export interface ReceiverStats {
   framesRejected: number;
   framesDuplicate: number;
   sessionsSeen: number;
+  /** Accepted frames that used legacy frame protocol v1 (pre-RFC 9285 Base45). */
+  framesLegacyV1: number;
+  /** Frames rejected because they come from a newer, unknown frame protocol. */
+  framesNewerProtocol: number;
+  /** Highest unknown protocol seen (0 if none). */
+  newestProtocolSeen: number;
 }
 
 export interface Receiver {
@@ -72,12 +80,13 @@ interface SessionState {
 export function createReceiver(encoding: FrameEncoding = 'base45', sourceBlockCount = 0): Receiver {
   let status: ReceiverStatus = { kind: 'idle' };
   const sessions = new Map<string, SessionState>();
-  let stats: ReceiverStats = { framesAccepted: 0, framesRejected: 0, framesDuplicate: 0, sessionsSeen: 0 };
+  const freshStats = (): ReceiverStats => ({ framesAccepted: 0, framesRejected: 0, framesDuplicate: 0, sessionsSeen: 0, framesLegacyV1: 0, framesNewerProtocol: 0, newestProtocolSeen: 0 });
+  let stats: ReceiverStats = freshStats();
 
   function reset(): void {
     status = { kind: 'idle' };
     sessions.clear();
-    stats = { framesAccepted: 0, framesRejected: 0, framesDuplicate: 0, sessionsSeen: 0 };
+    stats = freshStats();
   }
 
   function declaredBlocks(blockData: Uint8Array): number | null {
@@ -109,7 +118,11 @@ export function createReceiver(encoding: FrameEncoding = 'base45', sourceBlockCo
     const decoded = decodeFrame(frameText, encoding);
     if (!decoded.ok) {
       stats.framesRejected++;
-      return { status, frame: 'rejected' };
+      if (decoded.code === 'newer-protocol') {
+        stats.framesNewerProtocol++;
+        stats.newestProtocolSeen = Math.max(stats.newestProtocolSeen, decoded.protocol ?? 0);
+      }
+      return { status, frame: 'rejected', reason: decoded.reason };
     }
     const { frame } = decoded;
     const hex = sessionIdToHex(frame.header.sessionId);
@@ -147,6 +160,7 @@ export function createReceiver(encoding: FrameEncoding = 'base45', sourceBlockCo
     }
     s.framesTotal++;
     stats.framesAccepted++;
+    if (frame.header.protocol === 1) stats.framesLegacyV1++;
     const isNew = s.decoder.uniqueCount() > before;
     if (!isNew) stats.framesDuplicate++;
 

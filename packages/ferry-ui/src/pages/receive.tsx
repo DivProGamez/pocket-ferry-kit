@@ -22,7 +22,7 @@ import { Badge, Callout, Card, KeyValues, Progress, formatBytes, formatDuration,
 import { Link, navigate } from '../router.js';
 import { useApp, useReplica } from '../context.js';
 import { QRCanvas, decodeImageFiles, useCamera, useIncoming, useScanLoop } from '../transfer.js';
-import type { IncomingPhase } from '../transfer.js';
+import type { IncomingPhase, IncomingStats } from '../transfer.js';
 import { usePersistentState } from '../theme.js';
 
 /** Turns bundle bytes into short human labels using the app's describer. */
@@ -269,7 +269,7 @@ export function IncomingStatus({
   compact,
 }: {
   phase: IncomingPhase;
-  stats: { framesSeen: number; framesRejected: number; lastNewBlockAt: number | null; startedAt: number | null };
+  stats: IncomingStats;
   onReset: () => void;
   compact?: boolean;
 }) {
@@ -323,6 +323,21 @@ export function IncomingStatus({
         {phase.kind === 'idle' ? (
           <p className="pf-muted" style={{ marginTop: 'var(--sp-4)', fontSize: 'var(--fs-sm)' }}>
             Waiting for the first QR frame.
+          </p>
+        ) : null}
+        {stats.framesNewerProtocol > 0 ? (
+          <div style={{ marginTop: 'var(--sp-4)' }}>
+            <Callout tone="warning" title="These QR codes come from a newer Pocket Ferry Kit">
+              <p>
+                {stats.framesNewerProtocol} frame{stats.framesNewerProtocol === 1 ? '' : 's'} use frame protocol v{stats.newestProtocol}; this device reads v1–v2. Update this device
+                (reload the app while online), then scan again. Nothing was imported from those frames.
+              </p>
+            </Callout>
+          </div>
+        ) : null}
+        {stats.framesLegacyV1 > 0 ? (
+          <p className="pf-muted" style={{ marginTop: 'var(--sp-3)', fontSize: 'var(--fs-sm)' }}>
+            {stats.framesLegacyV1} frame{stats.framesLegacyV1 === 1 ? '' : 's'} came from an older Pocket Ferry Kit (frame protocol v1) — still supported.
           </p>
         ) : null}
         {stalledFor > 5 ? (

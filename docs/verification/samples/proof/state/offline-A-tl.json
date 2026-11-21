@@ -1,0 +1,182 @@
+{
+  "profile": "A",
+  "appId": "pocket-ferry.tool-library",
+  "replicaId": "df453584fc6c2754ad05b4411439db31",
+  "eventCount": 9,
+  "pendingCount": 0,
+  "versionVector": {
+    "037fc2fe0752ba58867e27dd212d8892": 1,
+    "df453584fc6c2754ad05b4411439db31": 8
+  },
+  "eventLogSha256": "dee5eb4193f8068cc7a0109f5adfc0bb47a790416354b7a2d1d26321e824e5e9",
+  "events": [
+    {
+      "at": "2026-11-21T02:07:00.027Z",
+      "lam": 7,
+      "payload": {
+        "borrowerId": "bor-c6921a41ab77",
+        "due": "2026-11-28",
+        "loanId": "loan-7cb40608aa55",
+        "purpose": "",
+        "toolId": "tool-838e56174457"
+      },
+      "replica": "037fc2fe0752ba58867e27dd212d8892",
+      "seq": 1,
+      "type": "loan/lend",
+      "v": 1,
+      "vv": {
+        "037fc2fe0752ba58867e27dd212d8892": 1,
+        "df453584fc6c2754ad05b4411439db31": 6
+      }
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 1,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 1
+      },
+      "lam": 1,
+      "type": "tool/add",
+      "payload": {
+        "toolId": "tool-e49399f2b0b6",
+        "fields": {
+          "name": "Cordless drill XR-18",
+          "category": "Power",
+          "serial": "",
+          "location": "",
+          "notes": ""
+        }
+      },
+      "v": 1,
+      "at": "2026-11-21T02:06:33.035Z"
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 2,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 2
+      },
+      "lam": 2,
+      "type": "tool/add",
+      "payload": {
+        "toolId": "tool-838e56174457",
+        "fields": {
+          "name": "Laser level LL-90",
+          "category": "Power",
+          "serial": "",
+          "location": "",
+          "notes": ""
+        }
+      },
+      "v": 1,
+      "at": "2026-11-21T02:06:33.833Z"
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 3,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 3
+      },
+      "lam": 3,
+      "type": "borrower/add",
+      "payload": {
+        "borrowerId": "bor-5ed13ee69b4a",
+        "name": "Sam",
+        "contact": ""
+      },
+      "v": 1,
+      "at": "2026-11-21T02:06:34.541Z"
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 4,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 4
+      },
+      "lam": 4,
+      "type": "borrower/add",
+      "payload": {
+        "borrowerId": "bor-e7889ee57ea3",
+        "name": "Priya",
+        "contact": ""
+      },
+      "v": 1,
+      "at": "2026-11-21T02:06:35.430Z"
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 5,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 5
+      },
+      "lam": 5,
+      "type": "borrower/add",
+      "payload": {
+        "borrowerId": "bor-c6921a41ab77",
+        "name": "Li",
+        "contact": ""
+      },
+      "v": 1,
+      "at": "2026-11-21T02:06:36.338Z"
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 6,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 6
+      },
+      "lam": 6,
+      "type": "loan/lend",
+      "payload": {
+        "toolId": "tool-e49399f2b0b6",
+        "borrowerId": "bor-5ed13ee69b4a",
+        "loanId": "loan-3d1bfd82891f",
+        "due": "2026-11-28",
+        "purpose": ""
+      },
+      "v": 1,
+      "at": "2026-11-21T02:06:37.019Z"
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 7,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 7
+      },
+      "lam": 7,
+      "type": "loan/lend",
+      "payload": {
+        "toolId": "tool-838e56174457",
+        "borrowerId": "bor-e7889ee57ea3",
+        "loanId": "loan-199eff9de122",
+        "due": "2026-11-28",
+        "purpose": ""
+      },
+      "v": 1,
+      "at": "2026-11-21T02:06:59.377Z"
+    },
+    {
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 8,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 8,
+        "037fc2fe0752ba58867e27dd212d8892": 1
+      },
+      "lam": 8,
+      "type": "ferry/resolve",
+      "payload": {
+        "conflictId": "double-lend:tool-838e56174457:037fc2fe0752ba58867e27dd212d8892:1,df453584fc6c2754ad05b4411439db31:7",
+        "outcome": "keep:037fc2fe0752ba58867e27dd212d8892:1",
+        "note": "Verified in person: Li has the laser level",
+        "kind": "double-lend",
+        "entity": "tool-838e56174457",
+        "eventKeys": [
+          "037fc2fe0752ba58867e27dd212d8892:1",
+          "df453584fc6c2754ad05b4411439db31:7"
+        ]
+      },
+      "v": 1,
+      "at": "2026-11-21T02:07:28.003Z"
+    }
+  ]
+}

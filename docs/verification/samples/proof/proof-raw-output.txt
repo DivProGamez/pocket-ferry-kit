@@ -1,0 +1,12 @@
+$ node docs/verification/scripts/proof-two-profiles.mjs
+started: 2026-11-21T02:06:15+00:00
+[2026-11-21T02:06:18.617Z] Profiles: A=<repo>\e2e-output\proof-profiles\A · B=<repo>\e2e-output\proof-profiles\B (separate Edge processes)
+[2026-11-21T02:06:58.942Z] PASS P1 Tool Library A→B over on-screen QR screenshots, independently decoded — 3 frames (29 screenshots), 6 events; session 853391c397b75989 identical in sender UI, independent decode and receiver history; SHA-256 prefix check true; B: "6 new changes · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes"; event-log SHA-256 A=B=9f4a0ff23089781f…; replica ids A=df453584 B=037fc2fe
+[2026-11-21T02:07:41.826Z] PASS P2 Concurrent Tool Library double-lend → conflict on both → explicit decision → convergence — both replicas received "1 conflict"; while open, logs already equal (8 events); after the decision and one more QR transfer ("1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes") both logs = 9 events, SHA-256 dee5eb4193f8068c… on A and B; visible inventory identical: Cordless drill XR-18PowerOn loan to Sam | Laser level LL-90PowerOn loan to Li
+[2026-11-21T02:08:49.195Z] Field Notes sharing badge (device-relative): A="Changes not yet shared" B="Shared"
+[2026-11-21T02:08:49.435Z] PASS P3 Field Notes over the same QR path; different-field edits merge; replicas converge — 3 QR transfers; both logs 3 events, SHA-256 b452a0eba2cc5921…; row on both: "Heron at the weirToday, 02:08 AM · Observation · count 3Merged from two devices"
+[2026-11-21T02:09:38.942Z] PASS P4 Both profiles restarted with network disabled before first request; data persists — A: 16 responses from service worker, 0 from network; 2 tools + 1 note visible; logs identical to before restart · B: 16 responses from service worker, 0 from network; 2 tools + 1 note visible; logs identical to before restart
+[2026-11-21T02:09:38.942Z] BLOCKED P5 Physical camera transfer (lens looking at a screen) — Not performed. A webcam is attached (<redacted>) but presenting a QR to it requires a person or a second device; no phone was available.
+[2026-11-21T02:09:38.945Z] 4 PASS · 0 FAIL · 1 BLOCKED
+exit code: 0
+finished: 2026-11-21T02:09:39+00:00

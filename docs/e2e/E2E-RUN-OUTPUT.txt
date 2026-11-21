@@ -1,4 +1,7 @@
-PASS E01 Splash: supplied artwork, loading bar fills over 6 s, real start-up steps, then the shell — image 1672×941; 47% at ~2.5 s; gone after 6.8 s; steps: Opening storage on this device — IndexedDB | Loading change history — 0 changes | Checking the QR engine — 13 ms | Prepa
+$ node --import ./docs/verification/scripts/record-e2e.mjs scripts/e2e.mjs
+started: 2026-11-21T02:02:47+00:00
+[record] video + trace recording enabled for every browser context
+PASS E01 Splash: supplied artwork, loading bar fills over 6 s, real start-up steps, then the shell — image 1672×941; 54% at ~2.5 s; gone after 7.0 s; steps: Opening storage on this device — IndexedDB | Loading change history — 0 changes | Checking the QR engine — 21 ms | Prepa
 PASS E02 Offline copy becomes ready (service worker precache verified) — Quick status shows "Offline copy: Ready" (service worker confirmed every precached file)
 PASS E03 Theme: top-bar toggle switches instantly; persists across reload with route kept — dark via toggle → reload kept dark + #/tools; light via Settings; Field Notes app follows (shared origin preference)
 PASS E04 Theme: System follows the OS colour scheme — OS dark → dark, OS light → light
@@ -15,7 +18,7 @@ PASS E14 Field Notes reuse: A → B over QR pixels, then same-field conflict + c
 PASS E15 Demo: simulated camera (canvas → captureStream → video → decoder) transfers between two DBs — Data received and applied1 new change · 9 already here · 1 conflict needs a decision · 0 waiting for earlier changes
 PASS E16 Offline: reload with network disabled, edit, reload — app and data persist; no network used — 2 tools after offline reloads; 0 non-service-worker responses while offline
 PASS E17 Camera unavailable: clear message, fallbacks remain usable — "Camera permission was denied. Allow it in the site settings (the icon left of the address bar), then try again."
-PASS E18 Camera available (fake device): permission granted, live frames reach the decoder (fake feed has no QR, so 0 reads is expected) — Stop cameraDecoder: qr-js · 15 frames analysed · 0 QR reads
+PASS E18 Camera available (fake device): permission granted, live frames reach the decoder (fake feed has no QR, so 0 reads is expected) — Stop cameraDecoder: qr-js · 10 frames analysed · 0 QR reads
 PASS E19 Untrusted input: garbage frame text and non-QR images are rejected without import — garbage text → "No new blocks"; app icon PNG → "no QR found"
 PASS E20 Keyboard: skip link, visible focus ring, Escape closes drawer, Ctrl+K search — skip link first; focus ring present; drawer focuses first field and closes on Escape; Ctrl+K focuses search
 PASS E21 Reduced motion: OS preference and Settings both disable UI animation — transition-duration under OS reduce = 1e-06s; Settings sets data-motion=reduce
@@ -25,5 +28,6 @@ PASS E24 No requests to third-party origins during the whole run — 0 external 
 PASS E25 No uncaught page errors or console errors during the run — 0 console errors (0 expected offline-mode network errors)
 BLOCKED B-real Real phone camera transfer (Kill Test B) — No physical Android/iPhone available in this environment
 
-25 PASS · 0 FAIL · 1 BLOCKED in 131s
-e2e exit: 0
+25 PASS · 0 FAIL · 1 BLOCKED in 195s
+exit code: 0
+finished: 2026-11-21T02:06:02+00:00

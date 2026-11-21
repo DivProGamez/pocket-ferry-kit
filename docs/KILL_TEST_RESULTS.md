@@ -91,3 +91,13 @@ E2E **E16**: load production build → service worker reports every precache ent
 1. Run Test B on one Android Chrome and one iPhone Safari (script in `docs/FINAL-AUDIT.md`).
 2. Replace the chunked loop with a rateless fountain (`luby-transform` is installed but its API was not verified here) if B shows large-payload stalls; keep chunked as the named fallback.
 3. Tune `PROFILE_FAST` / `PROFILE_CAREFUL` from B's measurements (current values remain Kiro's placeholders: 100 ms/200-byte blocks and 200 ms/100-byte blocks).
+
+---
+
+## Update — 2026-11-21: RFC 9285 Base45, frame protocol v2
+
+An independent verification found that the Spec 1 Base45 codec wrote the most-significant digit first, unlike RFC 9285, so 0 of 104 captured frames were readable by a standard decoder. It is fixed with explicit versioning: senders now write **frame protocol v2** (RFC 9285 text); **v1 frames are still accepted** (tested with real pre-fix screen captures); unknown newer protocols are reported as "update this device".
+
+Re-run after the fix: `npm test` **179/179**; `measure-transport` all fixtures byte-exact, frame sizes and QR versions unchanged (same text length); browser E2E **25 PASS · 0 FAIL · 1 BLOCKED**; two-profile proof **4 PASS · 0 FAIL · 1 BLOCKED** (7 QR transfers via on-screen screenshots, decoded independently, SHA-256 verified, replicas converge, offline restart with 0 network responses). See `docs/verification/PROOF-REPORT.md`.
+
+Verdict unchanged: **CONDITIONAL GO**. Test B (real cameras) remains **BLOCKED**.

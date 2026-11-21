@@ -3,7 +3,7 @@
  */
 
 // Encoding
-export { base45Encode, base45Decode, base64Encode, base64Decode, frameEncode, frameDecode } from './encoding.js';
+export { base45Encode, base45Decode, base45EncodeLegacy, base45DecodeLegacy, base64Encode, base64Decode, frameEncode, frameDecode } from './encoding.js';
 export type { FrameEncoding } from './encoding.js';
 
 // Session
@@ -14,8 +14,21 @@ export type { SessionId } from './session.js';
 export { verifyIntegrity, sha256 } from './integrity.js';
 
 // Frame
-export { encodeFrame, encodeFrameRaw, decodeFrame, decodeFrameRaw, PROTOCOL_BYTE, FRAME_KIND_DATA, FRAME_KIND_STATIC, HEADER_SIZE } from './frame.js';
-export type { Frame, FrameHeader, FrameKind, FrameDecodeResult } from './frame.js';
+export {
+  encodeFrame,
+  encodeFrameRaw,
+  decodeFrame,
+  decodeFrameRaw,
+  PROTOCOL_BYTE,
+  PROTOCOL_V1,
+  PROTOCOL_V2,
+  CURRENT_PROTOCOL,
+  MAX_KNOWN_PROTOCOL,
+  FRAME_KIND_DATA,
+  FRAME_KIND_STATIC,
+  HEADER_SIZE,
+} from './frame.js';
+export type { Frame, FrameHeader, FrameKind, FrameProtocol, FrameDecodeResult, FrameDecodeErrorCode } from './frame.js';
 
 // Fountain
 export { createFountainEncoder, createFountainDecoder, DEFAULT_BLOCK_SIZE, splitIntoChunks } from './fountain.js';

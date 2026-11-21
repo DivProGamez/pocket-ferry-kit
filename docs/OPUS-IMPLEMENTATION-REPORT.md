@@ -84,3 +84,11 @@ Declared-but-unused by design: `luby-transform` (see deviations). `idb` was neve
 - `apps/*/src/main.tsx`, `index.html`, `vite.config.ts` — now mount the real apps. Kiro's placeholder `apps/*/src/App.tsx` shells were removed (case-insensitive name clash with the new definition files on Windows); originals are in the checkpoint archive.
 - `vitest.workspace.ts` (apps added), `eslint.config.js` (ignores generated `site/`; Node/browser globals for `scripts/`), `.gitignore` (`site/`, `e2e-output/`), root `package.json` (scripts, version 0.2.0).
 - `.kiro/` was **not modified**.
+
+## 2026-11-21 follow-up: RFC 9285 Base45 + frame protocol v2
+
+- `encoding.ts`: `base45Encode`/`base45Decode` now implement RFC 9285 (official vectors pass; cross-checked against an independent reference codec). Kiro's original functions are kept unchanged as `base45EncodeLegacy`/`base45DecodeLegacy`.
+- `frame.ts`: explicit frame protocol versions — v1 (legacy text, read only), v2 (RFC 9285, written), newer → `code: 'newer-protocol'`. The protocol byte selects the text order unambiguously (proved by a property test). `PROTOCOL_BYTE` (0x01) kept for API compatibility.
+- `sender.ts` writes v2; `receiver.ts` counts legacy v1 and newer-protocol frames; the Receive screen explains both.
+- Tests: new `protocol-v2.test.ts` (15 tests) and a fixture of real v1 frames captured from the screen before the fix. **One Kiro test assertion changed** (`pipeline.property.test.ts` A5: sender protocol 1 → 2, commented).
+- Bug 9 (found by independent verification): non-standard Base45 order.

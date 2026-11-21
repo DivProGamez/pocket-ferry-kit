@@ -1,0 +1,119 @@
+{
+  "appId": "pocket-ferry.tool-library",
+  "events": [
+    {
+      "at": "2026-11-21T02:06:33.035Z",
+      "lam": 1,
+      "payload": {
+        "fields": {
+          "category": "Power",
+          "location": "",
+          "name": "Cordless drill XR-18",
+          "notes": "",
+          "serial": ""
+        },
+        "toolId": "tool-e49399f2b0b6"
+      },
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 1,
+      "type": "tool/add",
+      "v": 1,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 1
+      }
+    },
+    {
+      "at": "2026-11-21T02:06:33.833Z",
+      "lam": 2,
+      "payload": {
+        "fields": {
+          "category": "Power",
+          "location": "",
+          "name": "Laser level LL-90",
+          "notes": "",
+          "serial": ""
+        },
+        "toolId": "tool-838e56174457"
+      },
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 2,
+      "type": "tool/add",
+      "v": 1,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 2
+      }
+    },
+    {
+      "at": "2026-11-21T02:06:34.541Z",
+      "lam": 3,
+      "payload": {
+        "borrowerId": "bor-5ed13ee69b4a",
+        "contact": "",
+        "name": "Sam"
+      },
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 3,
+      "type": "borrower/add",
+      "v": 1,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 3
+      }
+    },
+    {
+      "at": "2026-11-21T02:06:35.430Z",
+      "lam": 4,
+      "payload": {
+        "borrowerId": "bor-e7889ee57ea3",
+        "contact": "",
+        "name": "Priya"
+      },
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 4,
+      "type": "borrower/add",
+      "v": 1,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 4
+      }
+    },
+    {
+      "at": "2026-11-21T02:06:36.338Z",
+      "lam": 5,
+      "payload": {
+        "borrowerId": "bor-c6921a41ab77",
+        "contact": "",
+        "name": "Li"
+      },
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 5,
+      "type": "borrower/add",
+      "v": 1,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 5
+      }
+    },
+    {
+      "at": "2026-11-21T02:06:37.019Z",
+      "lam": 6,
+      "payload": {
+        "borrowerId": "bor-5ed13ee69b4a",
+        "due": "2026-11-28",
+        "loanId": "loan-3d1bfd82891f",
+        "purpose": "",
+        "toolId": "tool-e49399f2b0b6"
+      },
+      "replica": "df453584fc6c2754ad05b4411439db31",
+      "seq": 6,
+      "type": "loan/lend",
+      "v": 1,
+      "vv": {
+        "df453584fc6c2754ad05b4411439db31": 6
+      }
+    }
+  ],
+  "fromReplica": "df453584fc6c2754ad05b4411439db31",
+  "fromVV": {
+    "df453584fc6c2754ad05b4411439db31": 6
+  },
+  "protocol": 1,
+  "schemaVersion": 1
+}

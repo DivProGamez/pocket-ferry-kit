@@ -1,0 +1,193 @@
+$ npx vitest run --reporter=verbose --reporter=json --outputFile.json=<evidence>/vitest-results.json
+started: 2026-11-21T02:02:41+00:00
+
+ RUN  v2.1.9 <repo>
+
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A1: Exactness — receiver completes with identical bytes or stays incomplete > small payload (fixture S) round-trips exactly
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A1: Exactness — receiver completes with identical bytes or stays incomplete > medium payload (fixture M) round-trips exactly
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A1: Exactness — receiver completes with identical bytes or stays incomplete > arbitrary small payloads round-trip exactly (property)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A2: Loss, duplication, reordering — completes after enough blocks > completes with 20% frame drop
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A2: Loss, duplication, reordering — completes after enough blocks > completes with duplicate frames
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A2: Loss, duplication, reordering — completes after enough blocks > completes with shuffled frames
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C1: Idempotence — importing a bundle twice equals importing it once > importing same events twice produces the same state
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C2: Order independence — delivery order does not affect final state > two replicas receiving the same events in different order produce equal state
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C3: Convergence — after full exchange, all replicas agree > three replicas converge after full exchange
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C4: Causal gating — events are not applied before their dependencies > delivering event 2 before event 1 leaves it pending until 1 arrives
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C4: Causal gating — events are not applied before their dependencies > advertised VV never skips a gap
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C5: Concurrency exactness — the kit matches ground truth > events written concurrently are detected as concurrent
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C5: Concurrency exactness — the kit matches ground truth > a later event that includes the earlier one is not concurrent
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C6: Conflict durability > a concurrent double-lend creates a conflict visible on all replicas
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C6: Conflict durability > conflict stays open after unrelated events
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C7: Persistence — snapshot and restore produces identical state > replica restored from its own event snapshot has the same state
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C8: Fork detection — same id different content is quarantined > a forked event is quarantined and the existing event is kept
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/convergence.property.test.ts > C8: Fork detection — same id different content is quarantined > fork does not corrupt state
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A2: Loss, duplication, reordering — completes after enough blocks > property: 0–40% loss still recovers small payloads
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A3: No false recovery — receiver stays incomplete without enough blocks > never completes with zero frames delivered
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A3: No false recovery — receiver stays incomplete without enough blocks > stays incomplete when fewer frames than source blocks are delivered
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A4: Hostile input — garbage is rejected without crashing or corrupting a valid session > garbage text is ignored
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A4: Hostile input — garbage is rejected without crashing or corrupting a valid session > truncated frame text is ignored
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A4: Hostile input — garbage is rejected without crashing or corrupting a valid session > property: hostile inputs do not crash the receiver
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A5: Encoding — Base45 and Base64 frame texts round-trip exactly > Base45 frame text round-trips through decodeFrame
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A5: Encoding — Base45 and Base64 frame texts round-trip exactly > Base64 frame text round-trips through decodeFrame
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > A5: Encoding — Base45 and Base64 frame texts round-trip exactly > property: arbitrary byte arrays encode to valid frame texts (Base45)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pipeline.property.test.ts > Careful profile: round-trip > fixture S round-trips with Careful profile
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: local commits, hello, export/import > commits persist and are visible in state, vector and hello
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: local commits, hello, export/import > exportFor(hello) sends exactly the events the peer lacks
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: local commits, hello, export/import > import is idempotent (C1) and reports duplicates
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: local commits, hello, export/import > records the peer and counts unsent changes from its known vector
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: untrusted bundles are refused whole > refuses a bundle for another app, a newer schema, or malformed events — nothing stored
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: untrusted bundles are refused whole > a failed storage write leaves both memory and disk unchanged (atomic import)
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: untrusted bundles are refused whole > detects a fork (same id, different content) and quarantines it durably (C8)
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: gaps, pending and persistence (C4, C7) > holds an out-of-order event as pending and drains it when the gap fills
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: gaps, pending and persistence (C4, C7) > reopening storage restores replica id, events, pending, peers and history
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: gaps, pending and persistence (C4, C7) > works on IndexedDB (fake-indexeddb) with the same results across reopen
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: conflicts and explicit resolution (C6 mechanics) > the conflict is open on both replicas with the same id
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: conflicts and explicit resolution (C6 mechanics) > requires a note, closes only after a covering resolution, and the decision travels
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/ferry.test.ts > createFerry: conflicts and explicit resolution (C6 mechanics) > two concurrent resolutions with different outcomes are themselves a conflict
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A5 (pixels): real QR encode → raster → real decode returns exact frame text > Base45 frame text survives the pixel round-trip
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A5 (pixels): real QR encode → raster → real decode returns exact frame text > Base64 frame text survives the pixel round-trip
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A5 (pixels): real QR encode → raster → real decode returns exact frame text > property: arbitrary bytes → Base45/Base64 text → pixels → identical text
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A5 (pixels): real QR encode → raster → real decode returns exact frame text > a blank (white) image decodes to nothing rather than inventing text
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A1/A2 (pixels): full pipeline is byte-exact under loss, duplication and reordering > fixture S completes byte-exact (single static frame)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A1/A2 (pixels): full pipeline is byte-exact under loss, duplication and reordering > fixture M completes byte-exact at 0% loss (Fast)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A1/A2 (pixels): full pipeline is byte-exact under loss, duplication and reordering > fixture M completes byte-exact at 20% and 40% loss (Fast)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A1/A2 (pixels): full pipeline is byte-exact under loss, duplication and reordering > fixture M completes byte-exact at 60% loss with duplicates (Careful)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A1/A2 (pixels): full pipeline is byte-exact under loss, duplication and reordering > incompressible fixture R-M completes byte-exact (stored, not deflated)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A1/A2 (pixels): full pipeline is byte-exact under loss, duplication and reordering > fixture L completes byte-exact at 0% loss
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A1/A2 (pixels): full pipeline is byte-exact under loss, duplication and reordering > reordered pixel-decoded frames still reconstruct exactly
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A3 (pixels): no false recovery > k-1 distinct blocks (each duplicated many times) never completes
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A3 (pixels): no false recovery > a forged block with the right session id is caught by SHA-256 and never imported
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > A4 (pixels): hostile frames interleaved with a valid session > garbage, truncation, wrong protocol, foreign sessions and oversized declarations do not stall or corrupt
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > Payload envelope: compression is exact and bounded against hostile input > round-trips compressible and incompressible fixtures exactly
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > Payload envelope: compression is exact and bounded against hostile input > compresses realistic event JSON (fixture L) below its raw size
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > Payload envelope: compression is exact and bounded against hostile input > rejects a decompression bomb that exceeds the inflate cap
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > Payload envelope: compression is exact and bounded against hostile input > rejects a lying declared length and bad magic
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/pixel-pipeline.test.ts > Payload envelope: compression is exact and bounded against hostile input > classifies QR size limits (warn > 64 KB, refuse > 256 KB)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — official test vectors (§4.3) > encodes "AB" as "BB8"
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — official test vectors (§4.3) > encodes "Hello!!" as "%69 VD92EX0"
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — official test vectors (§4.3) > encodes "base-45" as "UJCLQE7W581"
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — official test vectors (§4.3) > decodes "QED8WEX0" as "ietf!"
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — official test vectors (§4.3) > rejects "GGW" (decodes to 65536, which exceeds two bytes — §4)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — official test vectors (§4.3) > rejects characters outside the alphabet and a dangling character
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — official test vectors (§4.3) > the reference implementation agrees on every official vector
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — production codec vs independent reference > property: encode matches the reference and the reference decodes it back (500 runs)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > RFC 9285 Base45 — production codec vs independent reference > the legacy (v1) order is genuinely different from RFC 9285
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > Frame protocol versioning > senders write protocol v2 = RFC 9285 text (data frames start "IB0", static "JB0")
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > Frame protocol versioning > golden v2 frame text (guards against an accidental wire change)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > Frame protocol versioning > the protocol byte identifies the text order unambiguously (property, both directions)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > Frame protocol versioning > REAL v1 frames generated before the fix (captured from the screen) are still received exactly
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > Frame protocol versioning > one payload sent partly as v1 and partly as v2 frames still completes (same session)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/protocol-v2.test.ts > Frame protocol versioning > a frame from a NEWER protocol is reported explicitly and does not disturb a valid session
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: local lending rules > lend → on loan; lending again is blocked; return → available
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: local lending rules > rejects invalid tools at commit time (validation)
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: double-lend conflict across devices (C6) > after exchange the conflict is open on every replica and the tool is never shown as available or lent to one person
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: double-lend conflict across devices (C6) > stays open across unrelated events, closes only with a covering resolution, and the outcome converges
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: double-lend conflict across devices (C6) > "neither — it is on the shelf" resolution makes the tool available
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: double-lend conflict across devices (C6) > reopens when a third concurrent loan arrives after the resolution
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: double-lend conflict across devices (C6) > two devices deciding differently at the same time is a new conflict, never a silent "available"
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: get > returns 0 for absent replica
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: get > returns the stored value
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: increment > increments from 0 to 1
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: increment > increments existing entry
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: increment > does not mutate the input
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: merge > component-wise max
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: merge > includes entries only in one side
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: merge > is commutative
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: compare > equal
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: compare > before
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: compare > after
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: compare > concurrent
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: coveredBy > empty VV is covered by anything
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: coveredBy > covered when all entries are <=
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: coveredBy > not covered when an entry exceeds
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: happenedBefore > same replica, lower seq → happened before
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: happenedBefore > same replica, same seq → not happened before
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: happenedBefore > different replica, covered → happened before
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: happenedBefore > different replica, not covered → did not happen before
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: concurrent > neither happened before the other → concurrent
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: concurrent > a happened before b → not concurrent
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: isApplicable > first event from new replica is applicable
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: isApplicable > next event in sequence is applicable
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: isApplicable > wrong seq (gap) is not applicable
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/version-vector.test.ts > version-vector: isApplicable > correct seq but uncovered dependency is not applicable
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > eventKey > formats as replica:seq
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > eventKey > two events with same replica+seq produce the same key
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > eventKey > different replicas produce different keys
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > eventKey > same replica different seq produce different keys
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > parseEventKey > round-trips through eventKey
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > parseEventKey > throws on invalid format
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > makeEvent > increments the replica entry in vv
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > makeEvent > sets lam to maxLamSeen + 1
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > makeEvent > at is an ISO-8601 string
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > canonicalOrder > sorts by lam first
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > canonicalOrder > sorts by replica string when lam is equal
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > canonicalOrder > sorts by seq when replica and lam are equal
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > sortEvents > is deterministic regardless of input order
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/events.test.ts > sortEvents > does not mutate the input array
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: double-lend conflict across devices (C6) > the whole story works with every sync going through real QR pixels
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: randomised 3-replica schedules converge (property) > any schedule of lends, returns, partial/duplicate syncs and restarts converges after full exchange
+ ✓ |@pocket-ferry/tool-library| src/domain/__tests__/tools.test.ts > Tool Library: randomised 3-replica schedules converge (property) > order independence (C2): the same bundles in any order yield identical state
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: raw encode/decode round-trip > data frame round-trips
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: raw encode/decode round-trip > static frame round-trips
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: raw encode/decode round-trip > session ID is preserved
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: text encode/decode round-trip > Base45 round-trip
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: text encode/decode round-trip > Base64 round-trip
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: text encode/decode round-trip > round-trips empty block data
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: error cases > rejects frame that is too short
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: error cases > rejects wrong protocol byte
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: error cases > rejects unknown frame kind
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: error cases > rejects garbage text
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: error cases > rejects empty string
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: protocol byte constant > PROTOCOL_BYTE is 0x01
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/frame.test.ts > frame: protocol byte constant > encoded frame starts with PROTOCOL_BYTE
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: applyEvent > applies the first event from a new replica
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: applyEvent > applies sequential events
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: applyEvent > returns pending for a gap in seq
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: applyEvent > returns pending when dependencies are not covered
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: applyEvent > returns duplicate for same key same content
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: applyEvent > returns fork for same key different content
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: applyEvent > does not advance VV on fork
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: getEvents / getEvent > returns all applied events
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: getEvents / getEvent > getEvent returns undefined for unknown key
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: eventsFor > returns events missing from peer VV
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: eventsFor > returns nothing if peer is up to date
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/log.test.ts > MemoryLog: contiguous prefix invariant > VV advances only on contiguous applies
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: create, edit, history > creates and edits individual fields, keeping full history
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: create, edit, history > only changed fields produce events
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: create, edit, history > validates input (title required, count whole number)
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: cross-device merges and conflicts > concurrent edits to different fields merge automatically with a badge
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: cross-device merges and conflicts > concurrent edits to the same field conflict and show both candidates
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: cross-device merges and conflicts > "use this" and "enter a combined value" resolutions converge
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: cross-device merges and conflicts > edit vs delete asks "keep with edits" or "delete"
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: cross-device merges and conflicts > concurrent "keep" and "delete" decisions reopen the question instead of silently deleting
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: cross-device merges and conflicts > a delete with no concurrent edit just deletes
+ ✓ |@pocket-ferry/field-notes| src/domain/__tests__/notes.test.ts > Field Notes: randomised 3-replica convergence (property) > random concurrent edits/deletes/syncs/restarts converge to identical state and conflicts 388ms
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: round-trip > empty bytes
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: round-trip > single byte
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: round-trip > two bytes
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: round-trip > arbitrary byte sequences
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: round-trip > odd-length input (trailing byte)
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: output uses only valid alphabet characters > all 256 single-byte values encode to valid characters
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: decoding errors > throws on invalid character
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base45: decoding errors > throws on single trailing character
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base64: round-trip > empty bytes
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base64: round-trip > arbitrary bytes
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base64: round-trip > binary data round-trips
+ ✓ |@pocket-ferry/ferry-transport-qr| src/__tests__/encoding.test.ts > Base64: decoding errors > throws on invalid base64
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > foldEvents > returns initial state for empty event set
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > foldEvents > applies events in canonical order regardless of input order
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > foldEvents > breaks lam ties by replica string
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > foldEvents > breaks replica ties by seq
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > foldEvents > does not mutate the input array
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > statesEqual > equal states
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > statesEqual > different states
+ ✓ |@pocket-ferry/ferry-core| src/__tests__/fold.test.ts > statesEqual > order of keys does not matter
+
+ Test Files  13 passed (13)
+      Tests  179 passed (179)
+   Start at  03:02:43
+   Duration  2.71s (transform 1.40s, setup 0ms, collect 3.44s, tests 1.55s, environment 3ms, prepare 2.18s)
+
+JSON report written to <workspace>/Pocket-Ferry-Kit-local-evidence/verification-2026-11-21-run2-rfc9285/01-unit-tests/vitest-results.json
+exit code: 0
+finished: 2026-11-21T02:02:46+00:00

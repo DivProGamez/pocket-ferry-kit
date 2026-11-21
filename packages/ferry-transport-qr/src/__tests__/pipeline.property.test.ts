@@ -253,7 +253,9 @@ describe('A5: Encoding — Base45 and Base64 frame texts round-trip exactly', ()
     const result = decodeFrame(frameText, 'base45');
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.frame.header.protocol).toBe(1);
+    // Opus 2026-11-21: senders now write frame protocol v2 (RFC 9285 Base45).
+    // Kiro's original assertion was toBe(1); v1 frames remain readable (see protocol-v2.test.ts).
+    expect(result.frame.header.protocol).toBe(2);
   });
 
   it('Base64 frame text round-trips through decodeFrame', async () => {

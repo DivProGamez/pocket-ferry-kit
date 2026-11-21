@@ -24,7 +24,7 @@ export default tseslint.config(
   },
   {
     // Opus: Node build/test scripts run in Node, not the browser.
-    files: ['scripts/**/*.{mjs,ts}'],
+    files: ['scripts/**/*.{mjs,ts}', 'docs/verification/scripts/**/*.mjs'],
     // e2e.mjs also contains page.evaluate() callbacks that run in the browser.
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },

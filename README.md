@@ -18,13 +18,13 @@ A reusable foundation for offline-first web apps that exchange structured change
 
 Kill Tests A (transport, real QR pixels) and C (convergence) are green; D (offline) is green in automation; **B (real phone cameras) has not been run** and is BLOCKED. See [`docs/KILL_TEST_RESULTS.md`](docs/KILL_TEST_RESULTS.md) and [`docs/FINAL-AUDIT.md`](docs/FINAL-AUDIT.md).
 
-Verified on Windows 11, Node 24.11, Edge 158: **164 unit/property tests**, **25/25 browser E2E checks** (two isolated profiles exchanging real QR frames, offline reload, camera states, both themes), typecheck and lint clean.
+Verified on Windows 11, Node 24.11, Edge 158: **179 unit/property tests**, **25/25 browser E2E checks** (two isolated profiles exchanging real QR frames, offline reload, camera states, both themes), typecheck and lint clean.
 
 ## Run it
 
 ```bash
 npm install
-npm test                 # 164 tests (Vitest)
+npm test                 # 179 tests (Vitest)
 npm run typecheck
 npm run lint
 
@@ -57,7 +57,7 @@ No deployment was performed from this environment (no credentials); no public UR
 
 - **No CRDT library.** Immutable events with per-event version vectors; state = pure fold in a deterministic order; imports are idempotent set unions, validated whole and written in one IndexedDB transaction.
 - **Conflicts are derived and stay open** until a `ferry/resolve` event that causally covers every conflicting event — and two different concurrent decisions are themselves a conflict. The apps phrase choices in their own words ("Sam has it", "use this value").
-- **QR transport is a plugin.** The core emits/accepts `Uint8Array`; QR frames are Base45 text with a SHA-256 session id; files are an alternative transport.
+- **QR transport is a plugin.** The core emits/accepts `Uint8Array`; QR frames are RFC 9285 Base45 text (frame protocol v2; legacy v1 frames are still read) with a SHA-256 session id; files are an alternative transport.
 - **Truthful UI.** Progress counts real decoded blocks; "received", "verified" and "applied" are separate milestones; a send is recorded as "receipt unconfirmed" because QR is one-way.
 
 Architecture: [`planning/ARCHITECTURE.md`](planning/ARCHITECTURE.md). Design system: [`docs/design/DUAL-THEME-LANDSCAPE-DESIGN-SYSTEM.md`](docs/design/DUAL-THEME-LANDSCAPE-DESIGN-SYSTEM.md). Screen map: [`docs/design/SCREEN-IMPLEMENTATION-MAP.md`](docs/design/SCREEN-IMPLEMENTATION-MAP.md). Demo script: [`docs/DEMO-VIDEO-HANDOFF.md`](docs/DEMO-VIDEO-HANDOFF.md).

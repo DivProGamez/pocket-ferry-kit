@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-21T02:11:05.476Z",
+  "pngFrames": 170,
+  "protocolV2": 170,
+  "readableByStandardRfc9285Decoder": 170,
+  "perTransfer": {
+    "01-tool-library-A-to-B": 29,
+    "02-conflict-A-to-B": 11,
+    "03-conflict-B-to-A": 25,
+    "04-resolution-A-to-B": 20,
+    "05-field-notes-A-to-B": 35,
+    "06-field-notes-B-to-A": 21,
+    "07-field-notes-A-to-B-2": 29
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "transfer": 1,
+    "tag": "tool-library-A-to-B",
+    "frames": 3,
+    "screenshots": 29,
+    "events": 6,
+    "independentSession": "853391c397b75989",
+    "senderShownSession": "853391c397b75989",
+    "receiverRecordedSession": "853391c397b75989",
+    "sha256PrefixMatchesSession": true,
+    "receiverSummary": "6 new changes · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes"
+  },
+  {
+    "transfer": 2,
+    "tag": "conflict-A-to-B",
+    "frames": 3,
+    "screenshots": 11,
+    "events": 7,
+    "independentSession": "b348474356457b55",
+    "senderShownSession": "b348474356457b55",
+    "receiverRecordedSession": "b348474356457b55",
+    "sha256PrefixMatchesSession": true,
+    "receiverSummary": "1 new change · 6 already here · 1 conflict needs a decision · 0 waiting for earlier changes"
+  },
+  {
+    "transfer": 3,
+    "tag": "conflict-B-to-A",
+    "frames": 2,
+    "screenshots": 25,
+    "events": 1,
+    "independentSession": "3da4cc93ab35656c",
+    "senderShownSession": "3da4cc93ab35656c",
+    "receiverRecordedSession": "3da4cc93ab35656c",
+    "sha256PrefixMatchesSession": true,
+    "receiverSummary": "1 new change · 0 already here · 1 conflict needs a decision · 0 waiting for earlier changes"
+  },
+  {
+    "transfer": 4,
+    "tag": "resolution-A-to-B",
+    "frames": 2,
+    "screenshots": 20,
+    "events": 1,
+    "independentSession": "9085f7bb79ba5298",
+    "senderShownSession": "9085f7bb79ba5298",
+    "receiverRecordedSession": "9085f7bb79ba5298",
+    "sha256PrefixMatchesSession": true,
+    "receiverSummary": "1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes"
+  },
+  {
+    "transfer": 5,
+    "tag": "field-notes-A-to-B",
+    "frames": 2,
+    "screenshots": 35,
+    "events": 1,
+    "independentSession": "c5527f54d2882b4a",
+    "senderShownSession": "c5527f54d2882b4a",
+    "receiverRecordedSession": "c5527f54d2882b4a",
+    "sha256PrefixMatchesSession": true,
+    "receiverSummary": "1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes"
+  },
+  {
+    "transfer": 6,
+    "tag": "field-notes-B-to-A",
+    "frames": 2,
+    "screenshots": 21,
+    "events": 1,
+    "independentSession": "3ecfc9e1c8f7db4d",
+    "senderShownSession": "3ecfc9e1c8f7db4d",
+    "receiverRecordedSession": "3ecfc9e1c8f7db4d",
+    "sha256PrefixMatchesSession": true,
+    "receiverSummary": "1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes"
+  },
+  {
+    "transfer": 7,
+    "tag": "field-notes-A-to-B-2",
+    "frames": 2,
+    "screenshots": 29,
+    "events": 1,
+    "independentSession": "12b021a594e388a9",
+    "senderShownSession": "12b021a594e388a9",
+    "receiverRecordedSession": "12b021a594e388a9",
+    "sha256PrefixMatchesSession": true,
+    "receiverSummary": "1 new change · 0 already here · 0 conflicts need a decision · 0 waiting for earlier changes"
+  }
+]

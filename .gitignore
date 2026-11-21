@@ -39,3 +39,9 @@ e2e-output/
 
 # AI-generated design mockups: kept privately outside the repo (rights unconfirmed).
 /Screen App/**/*.png
+
+# Raw verification evidence (traces, videos, full proof runs) stays local, outside the repo.
+/docs/verification/**/traces/
+/docs/verification/**/videos/
+/docs/verification/04-proof/
+/docs/verification/02-e2e/

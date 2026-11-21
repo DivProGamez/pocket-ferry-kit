@@ -8,12 +8,12 @@ Environment: Windows 11 x64 · Node v24.11.0 · npm 11.6.1 · TypeScript 5.9.3 �
 
 | Command | Result |
 |---|---|
-| `npm test` | **12 files, 164 tests passed, 0 failed** (Kiro 112 + Opus 52) |
+| `npm test` | **13 files, 179 tests passed, 0 failed** (Kiro 112 + Opus 67) — re-run 2026-11-21 after the RFC 9285 fix |
 | `npm run typecheck` | exit 0 (5 workspaces) |
 | `npm run lint` | exit 0 |
 | `npm run site` | both apps built (~124 KB gzip JS + 9 KB CSS each, fonts self-hosted) and assembled into `site/` |
 | `npm run measure` | Kill Test A measurements written |
-| `npm run e2e` (with `npm run serve`) | **25 PASS · 0 FAIL · 1 BLOCKED**, 83 screenshots |
+| `npm run e2e` (with `npm run serve`) | **25 PASS · 0 FAIL · 1 BLOCKED** — re-run 2026-11-21 on the protocol-v2 build, with a video and trace per context |
 | `node scripts/contrast.mjs` | 29/29 measured token pairs ≥ 4.5:1 |
 
 ## Acceptance matrix
@@ -78,3 +78,16 @@ Environment: Windows 11 x64 · Node v24.11.0 · npm 11.6.1 · TypeScript 5.9.3 �
 - No log compaction; history grows forever (measured on fixture L: ~150 events = 35 837 B raw, 2 866 B compressed ≈ 19 B per event on the wire).
 - Field Notes: no photos, no location.
 - Licence: MIT, `LICENSE` added 2026-11-20 (copyright holder DivProGamez, confirmed by the maintainer).
+
+## Update — 2026-11-21: RFC 9285 Base45 and independent proof
+
+| # | Condition | Status | Evidence |
+|---|---|---|---|
+| 38 | Base45 conforms to RFC 9285 (official vectors + independent reference codec) | PASS | `protocol-v2.test.ts`; 170/170 captured frames readable by a standard decoder (`docs/verification/samples/proof/rfc9285-check.json`) |
+| 39 | Wire change is explicitly versioned; old (v1) frames still read; newer protocols reported, not ignored | PASS | frame protocol v2; real pre-fix frames fixture; `newer-protocol` code + UI notice |
+| 40 | Two isolated browser profiles, on-screen QR screenshots, decoded outside the app, SHA-256 verified | PASS | `docs/verification/PROOF-REPORT.md` (7 transfers) |
+| 41 | Concurrent conflict → decision → identical event logs on both replicas | PASS | proof P2 |
+| 42 | Both profiles restarted offline; 0 network responses; data unchanged | PASS | proof P4 |
+| 17/34 | Real phone / physical camera | **BLOCKED** (unchanged) | No device test performed |
+
+Overall: the software pipeline, convergence and offline behaviour are proven in automation and in a real browser. **Release readiness for camera use is not established** until Kill Test B runs on physical devices.

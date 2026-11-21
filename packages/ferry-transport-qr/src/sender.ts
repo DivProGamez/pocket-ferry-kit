@@ -10,7 +10,7 @@
  */
 
 import { computeSessionId } from './session.js';
-import { encodeFrame } from './frame.js';
+import { CURRENT_PROTOCOL, encodeFrame } from './frame.js';
 import { createFountainEncoder, DEFAULT_BLOCK_SIZE } from './fountain.js';
 import type { FrameEncoding } from './encoding.js';
 
@@ -84,7 +84,7 @@ export async function createSender(
       const blockData = encoder.nextBlock();
       const kind = encoder.sourceBlockCount === 1 ? 'static' : 'data';
       const frameText = encodeFrame(
-        { header: { protocol: 1, kind, sessionId }, blockData },
+        { header: { protocol: CURRENT_PROTOCOL, kind, sessionId }, blockData },
         profile.encoding,
       );
       framesSent++;

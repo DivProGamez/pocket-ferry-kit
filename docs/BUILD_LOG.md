@@ -95,3 +95,11 @@ Rules: name the tool that really did the work. Paste real test output counts. Wr
 - Outcome: CONDITIONAL GO (see `docs/KILL_TEST_RESULTS.md`).
 - Remaining issues: Kill Test B on real phones; rateless fountain; profile tuning; deployment (no credentials here); git init + first commit; LICENSE file (README says MIT but no file exists).
 - Follow-up (same day): before publication, raw local logs and the unpublished AI mockup PNGs were removed from the unpushed Git history (private backups kept outside the repo), and the MIT `LICENSE` was added with copyright holder DivProGamez, as approved by the maintainer.
+
+## 2026-11-21 — Opus: independent verification and RFC 9285 fix
+
+- Independent verification (commit 5085a67): 164/164 tests; E2E 25 PASS / 0 FAIL / 1 BLOCKED; two-profile proof 4 PASS / 1 BLOCKED. Found: Base45 not RFC 9285.
+- Fix: RFC 9285 Base45, frame protocol v2 (writes v2, still reads v1, reports newer protocols). One Kiro test assertion updated (sender protocol 1 → 2).
+- Re-run: 179/179 tests; E2E 25 PASS / 0 FAIL / 1 BLOCKED; proof 4 PASS / 0 FAIL / 1 BLOCKED; 170/170 frames readable by a standard RFC 9285 decoder.
+- Evidence: full raw evidence (~1.7 GB, traces/videos) kept locally outside the repo; sanitised sample in docs/verification/.
+- Real-device evidence: still BLOCKED.

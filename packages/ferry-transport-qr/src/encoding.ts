@@ -7,6 +7,9 @@
  *
  * Kill Test A5 confirms which encoding to use as the default.
  *
+ * Base45: RFC 9285 (frame protocol v2). The pre-2026-11-21 most-significant-digit-first
+ * variant is kept as base45EncodeLegacy/base45DecodeLegacy for protocol v1 frames.
+ *
  * Base45 alphabet (RFC 9285):
  *   0-9 A-Z SPACE $ % * + - . / :
  *
@@ -23,10 +26,59 @@ const BASE45_DECODE: Readonly<Record<string, number>> = Object.fromEntries(
 );
 
 /**
- * Encodes a Uint8Array to a Base45 string.
- * Encodes pairs of bytes as 3 Base45 characters; a trailing byte as 2.
+ * RFC 9285 Base45 encoder (Opus, 2026-11-21; replaces the non-standard order).
+ * Each 2-byte group n = b0·256 + b1 becomes three characters c, d, e with
+ * n = c + d·45 + e·45² (least significant digit FIRST); a trailing single byte
+ * becomes two characters c, d with n = c + d·45.
  */
 export function base45Encode(bytes: Uint8Array): string {
+  let out = '';
+  for (let i = 0; i + 1 < bytes.length; i += 2) {
+    const n = bytes[i]! * 256 + bytes[i + 1]!;
+    out += BASE45_ALPHABET[n % 45]! + BASE45_ALPHABET[Math.floor(n / 45) % 45]! + BASE45_ALPHABET[Math.floor(n / 2025)]!;
+  }
+  if (bytes.length % 2 === 1) {
+    const n = bytes[bytes.length - 1]!;
+    out += BASE45_ALPHABET[n % 45]! + BASE45_ALPHABET[Math.floor(n / 45)]!;
+  }
+  return out;
+}
+
+/**
+ * RFC 9285 Base45 decoder. Rejects characters outside the alphabet, a dangling
+ * single character, 3-character groups above 65535 and 2-character groups above 255.
+ */
+export function base45Decode(text: string): Uint8Array {
+  if (text.length % 3 === 1) throw new Error('Base45 string has odd trailing character');
+  const out = new Uint8Array(Math.floor(text.length / 3) * 2 + (text.length % 3 === 2 ? 1 : 0));
+  let o = 0;
+  for (let i = 0; i < text.length; i += 3) {
+    const c = BASE45_DECODE[text[i]!];
+    const d = BASE45_DECODE[text[i + 1]!];
+    if (c === undefined || d === undefined) throw new Error(`Invalid Base45 character at position ${i}`);
+    if (i + 2 < text.length) {
+      const e = BASE45_DECODE[text[i + 2]!];
+      if (e === undefined) throw new Error(`Invalid Base45 character at position ${i + 2}`);
+      const n = c + d * 45 + e * 2025;
+      if (n > 0xffff) throw new Error(`Base45 value overflow at position ${i}`);
+      out[o++] = n >> 8;
+      out[o++] = n & 0xff;
+    } else {
+      const n = c + d * 45;
+      if (n > 0xff) throw new Error(`Base45 value overflow at position ${i}`);
+      out[o++] = n;
+    }
+  }
+  return out;
+}
+
+/**
+ * LEGACY (frame protocol v1, Kiro Spec 1 — kept unchanged for reading old frames).
+ * NOT RFC 9285: writes the most significant base-45 digit first.
+ * Encodes a Uint8Array to a legacy Base45 string.
+ * Encodes pairs of bytes as 3 Base45 characters; a trailing byte as 2.
+ */
+export function base45EncodeLegacy(bytes: Uint8Array): string {
   let result = '';
   for (let i = 0; i < bytes.length; i += 2) {
     if (i + 1 < bytes.length) {
@@ -48,10 +100,11 @@ export function base45Encode(bytes: Uint8Array): string {
 }
 
 /**
- * Decodes a Base45 string to a Uint8Array.
+ * LEGACY (frame protocol v1). Decodes a legacy, most-significant-digit-first
+ * Base45 string. Used only to read frames made before the RFC 9285 fix.
  * Throws on invalid characters or malformed padding.
  */
-export function base45Decode(text: string): Uint8Array {
+export function base45DecodeLegacy(text: string): Uint8Array {
   const out: number[] = [];
   for (let i = 0; i < text.length; ) {
     if (i + 2 < text.length) {

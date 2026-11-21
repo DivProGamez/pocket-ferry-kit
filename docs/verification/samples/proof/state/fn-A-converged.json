@@ -1,0 +1,68 @@
+{
+  "profile": "A",
+  "appId": "pocket-ferry.field-notes",
+  "replicaId": "fd1e05678e00a6f736e78597e7b2cf0e",
+  "eventCount": 3,
+  "pendingCount": 0,
+  "versionVector": {
+    "81f6bc73e8365ae45d4c884a93b7565f": 1,
+    "fd1e05678e00a6f736e78597e7b2cf0e": 2
+  },
+  "eventLogSha256": "b452a0eba2cc5921b6317fa7580308ebe0b92161eb3f8a5ba03830f883922853",
+  "events": [
+    {
+      "at": "2026-11-21T02:08:16.275Z",
+      "lam": 2,
+      "payload": {
+        "field": "count",
+        "noteId": "note-c607f7ca506b",
+        "value": 3
+      },
+      "replica": "81f6bc73e8365ae45d4c884a93b7565f",
+      "seq": 1,
+      "type": "note/edit",
+      "v": 1,
+      "vv": {
+        "81f6bc73e8365ae45d4c884a93b7565f": 1,
+        "fd1e05678e00a6f736e78597e7b2cf0e": 1
+      }
+    },
+    {
+      "replica": "fd1e05678e00a6f736e78597e7b2cf0e",
+      "seq": 1,
+      "vv": {
+        "fd1e05678e00a6f736e78597e7b2cf0e": 1
+      },
+      "lam": 1,
+      "type": "note/create",
+      "payload": {
+        "noteId": "note-c607f7ca506b",
+        "values": {
+          "title": "Heron at the weir",
+          "body": "Two adults fishing below the weir.",
+          "category": "Observation",
+          "count": 2,
+          "tags": ""
+        }
+      },
+      "v": 1,
+      "at": "2026-11-21T02:07:55.775Z"
+    },
+    {
+      "replica": "fd1e05678e00a6f736e78597e7b2cf0e",
+      "seq": 2,
+      "vv": {
+        "fd1e05678e00a6f736e78597e7b2cf0e": 2
+      },
+      "lam": 2,
+      "type": "note/edit",
+      "payload": {
+        "noteId": "note-c607f7ca506b",
+        "field": "tags",
+        "value": "river, birds"
+      },
+      "v": 1,
+      "at": "2026-11-21T02:08:17.142Z"
+    }
+  ]
+}

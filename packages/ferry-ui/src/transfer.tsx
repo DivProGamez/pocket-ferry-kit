@@ -166,6 +166,11 @@ export interface IncomingStats {
   framesRejected: number;
   lastNewBlockAt: number | null;
   startedAt: number | null;
+  /** Frames from a newer frame protocol this build cannot read. */
+  framesNewerProtocol: number;
+  newestProtocol: number;
+  /** Frames read in the legacy v1 format (made by an older build). */
+  framesLegacyV1: number;
 }
 
 /**
@@ -179,7 +184,7 @@ export function useIncoming<S>(
 ) {
   const receiver = useMemo(() => createReceiver('base45'), []);
   const [phase, setPhase] = useState<IncomingPhase>({ kind: 'idle' });
-  const stats = useRef<IncomingStats>({ framesSeen: 0, framesRejected: 0, lastNewBlockAt: null, startedAt: null });
+  const stats = useRef<IncomingStats>({ framesSeen: 0, framesRejected: 0, lastNewBlockAt: null, startedAt: null, framesNewerProtocol: 0, newestProtocol: 0, framesLegacyV1: 0 });
   const [, force] = useState(0);
   const busy = useRef(false);
   const transportRef = useRef(transport);
@@ -187,7 +192,7 @@ export function useIncoming<S>(
 
   const reset = useCallback(() => {
     receiver.reset();
-    stats.current = { framesSeen: 0, framesRejected: 0, lastNewBlockAt: null, startedAt: null };
+    stats.current = { framesSeen: 0, framesRejected: 0, lastNewBlockAt: null, startedAt: null, framesNewerProtocol: 0, newestProtocol: 0, framesLegacyV1: 0 };
     busy.current = false;
     setPhase({ kind: 'idle' });
   }, [receiver]);
@@ -260,6 +265,10 @@ export function useIncoming<S>(
       s.framesSeen++;
       const r = await receiver.addFrame(text);
       if (r.frame === 'rejected') s.framesRejected++;
+      const rs = receiver.getStats();
+      s.framesNewerProtocol = rs.framesNewerProtocol;
+      s.newestProtocol = rs.newestProtocolSeen;
+      s.framesLegacyV1 = rs.framesLegacyV1;
       const st = r.status;
       if (r.frame === 'new-block') s.lastNewBlockAt = performance.now();
       if (st.kind === 'receiving') {

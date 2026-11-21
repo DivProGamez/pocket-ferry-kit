@@ -1,0 +1,9 @@
+$ node docs/verification/scripts/decode-qr-png.mjs docs/verification/samples/qr-frames-v2/*.png docs/verification/samples/qr-frames-v1-legacy/*.png
+{"file":"docs/verification/samples/qr-frames-v2/screen-001.png","ok":true,"protocol":2,"wire":"v2 (RFC 9285 Base45)","readableByStandardRfc9285":true,"textPrefix":"IB0Y$GAJI48J","sessionId":"853391c397b75989","block":"2/3"}
+{"file":"docs/verification/samples/qr-frames-v2/screen-002.png","ok":true,"protocol":2,"wire":"v2 (RFC 9285 Base45)","readableByStandardRfc9285":true,"textPrefix":"IB0Y$GAJI48J","sessionId":"853391c397b75989","block":"1/3"}
+{"file":"docs/verification/samples/qr-frames-v2/screen-004.png","ok":true,"protocol":2,"wire":"v2 (RFC 9285 Base45)","readableByStandardRfc9285":true,"textPrefix":"IB0Y$GAJI48J","sessionId":"853391c397b75989","block":"0/3"}
+{"set":"qr-frames-v2","complete":true,"sessionId":"853391c397b75989","sha256PrefixMatchesSessionId":true,"envelopeBytes":492,"events":6}
+{"file":"docs/verification/samples/qr-frames-v1-legacy/screen-001.png","ok":true,"protocol":1,"wire":"v1 (legacy Base45 order)","readableByStandardRfc9285":false,"textPrefix":"05W9YOJ51ILO","sessionId":"4d43972d922b9e30","block":"2/3"}
+{"file":"docs/verification/samples/qr-frames-v1-legacy/screen-002.png","ok":true,"protocol":1,"wire":"v1 (legacy Base45 order)","readableByStandardRfc9285":false,"textPrefix":"05W9YOJ51ILO","sessionId":"4d43972d922b9e30","block":"0/3"}
+{"file":"docs/verification/samples/qr-frames-v1-legacy/screen-003.png","ok":true,"protocol":1,"wire":"v1 (legacy Base45 order)","readableByStandardRfc9285":false,"textPrefix":"05W9YOJ51ILO","sessionId":"4d43972d922b9e30","block":"1/3"}
+{"set":"qr-frames-v1-legacy","complete":true,"sessionId":"4d43972d922b9e30","sha256PrefixMatchesSessionId":true,"envelopeBytes":491,"events":6}

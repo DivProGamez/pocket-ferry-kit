@@ -1,0 +1,40 @@
+# Both apps use the same shared kit (2026-11-21T02:12:23+00:00)
+
+## every kit import in both apps (grep "from '@pocket-ferry" apps/*/src, tests excluded)
+apps/field-notes/src/definition.tsx:7:import type { FerryEvent } from '@pocket-ferry/ferry-core';
+apps/field-notes/src/definition.tsx:8:import type { AppDefinition } from '@pocket-ferry/ferry-ui';
+apps/field-notes/src/domain/notes.ts:12:import type { Conflict, ConflictRule, EventKey, FerryConfig, FerryEvent } from '@pocket-ferry/ferry-core';
+apps/field-notes/src/domain/notes.ts:13:import { concurrent, eventKey, happenedBefore, RESOLVE_EVENT_TYPE } from '@pocket-ferry/ferry-core';
+apps/field-notes/src/main.tsx:6:import { startFerryApp } from '@pocket-ferry/ferry-ui';
+apps/field-notes/src/screens.tsx:31:import type { Conflict, Ferry, FerryEvent, VersionVector } from '@pocket-ferry/ferry-core';
+apps/field-notes/src/screens.tsx:32:import { eventKey } from '@pocket-ferry/ferry-core';
+apps/field-notes/src/screens.tsx:48:} from '@pocket-ferry/ferry-ui';
+apps/field-notes/src/screens.tsx:49:import type { Candidate, Tone } from '@pocket-ferry/ferry-ui';
+apps/tool-library/src/definition.tsx:8:import type { FerryEvent } from '@pocket-ferry/ferry-core';
+apps/tool-library/src/definition.tsx:9:import type { AppDefinition } from '@pocket-ferry/ferry-ui';
+apps/tool-library/src/domain/tools.ts:14:import type { Conflict, ConflictRule, EventKey, FerryConfig, FerryEvent } from '@pocket-ferry/ferry-core';
+apps/tool-library/src/domain/tools.ts:15:import { concurrent, eventKey, happenedBefore, RESOLVE_EVENT_TYPE } from '@pocket-ferry/ferry-core';
+apps/tool-library/src/main.tsx:6:import { startFerryApp } from '@pocket-ferry/ferry-ui';
+apps/tool-library/src/screens.tsx:30:import type { Conflict, Ferry, FerryEvent } from '@pocket-ferry/ferry-core';
+apps/tool-library/src/screens.tsx:31:import { eventKey } from '@pocket-ferry/ferry-core';
+apps/tool-library/src/screens.tsx:48:} from '@pocket-ferry/ferry-ui';
+apps/tool-library/src/screens.tsx:49:import type { Candidate, Tone } from '@pocket-ferry/ferry-ui';
+
+## deep/relative imports from apps into packages (must be empty)
+(end)
+
+## Node module resolution from inside each app folder
+tool-library  @pocket-ferry/ferry-core          -> packages/ferry-core/src/index.ts
+tool-library  @pocket-ferry/ferry-transport-qr  -> packages/ferry-transport-qr/src/index.ts
+tool-library  @pocket-ferry/ferry-ui            -> packages/ferry-ui/src/index.ts
+field-notes   @pocket-ferry/ferry-core          -> packages/ferry-core/src/index.ts
+field-notes   @pocket-ferry/ferry-transport-qr  -> packages/ferry-transport-qr/src/index.ts
+field-notes   @pocket-ferry/ferry-ui            -> packages/ferry-ui/src/index.ts
+
+## identical kit strings in both production bundles
+"ferry/resolve"                        tool-library:2 field-notes:2
+"Invalid Bundle: protocol must be 1"   tool-library:1 field-notes:1
+"Envelope too short"                   tool-library:1 field-notes:1
+"SHA-256 integrity check failed"       tool-library:1 field-notes:1
+"newer than this device supports"      tool-library:1 field-notes:1
+"Base45 value overflow"                tool-library:1 field-notes:1
