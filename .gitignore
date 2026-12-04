@@ -45,3 +45,10 @@ e2e-output/
 /docs/verification/**/videos/
 /docs/verification/04-proof/
 /docs/verification/02-e2e/
+
+# Local tool configuration and media (not part of the project)
+.claude/
+*.mp4
+*.webm
+*.zip
+.env

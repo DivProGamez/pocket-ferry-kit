@@ -1,6 +1,19 @@
 # Pocket Ferry Kit
 
-> Carry your changes across the dead zone.
+> **Offline Sync. One QR Ferry at a Time.** Carry your changes across the dead zone.
+
+Offline-first synchronization toolkit using QR transport, shared event histories, and explicit conflict resolution across two applications. **No cloud sync server is involved in a transfer:** one device shows animated QR codes, the other decodes them.
+
+**Skeleton Crew structure — one kit, two apps:**
+
+```
+packages/ferry-core/           shared event log, version vectors, conflicts, IndexedDB storage
+packages/ferry-transport-qr/   bytes ⇄ Base45 QR frames ⇄ pixels, SHA-256 integrity
+packages/ferry-ui/             shared dual-theme UI: send/receive, scanner, history, conflicts
+apps/tool-library/             App 1 — workshop tool lending (double-lends become conflicts)
+apps/field-notes/              App 2 — field observations (same-field edits ask, others merge)
+.kiro/                         Kiro specs, steering and hooks (genuine, kept at the root)
+```
 
 A reusable foundation for offline-first web apps that exchange structured changes **through screens and cameras**. Two volunteers with no network can edit independently, hold one screen up to the other's camera, and end with the same data — including an honest list of any conflicts that only a human can settle.
 
@@ -18,7 +31,7 @@ A reusable foundation for offline-first web apps that exchange structured change
 
 Kill Tests A (transport, real QR pixels) and C (convergence) are green; D (offline) is green in automation; **B (real phone cameras) has not been run** and is BLOCKED. See [`docs/KILL_TEST_RESULTS.md`](docs/KILL_TEST_RESULTS.md) and [`docs/FINAL-AUDIT.md`](docs/FINAL-AUDIT.md).
 
-Verified on Windows 11, Node 24.11, Edge 158: **179 unit/property tests**, **25/25 browser E2E checks** (two isolated profiles exchanging real QR frames, offline reload, camera states, both themes), typecheck and lint clean.
+Recorded on 2026-11-20/21 (not re-run for this publication) on Windows 11, Node 24.11, Edge 158: **179 unit/property tests**, **25/25 browser E2E checks** (two isolated profiles exchanging real QR frames, offline reload, camera states, both themes), typecheck and lint clean.
 
 ## Run it
 
@@ -74,7 +87,6 @@ Architecture: [`planning/ARCHITECTURE.md`](planning/ARCHITECTURE.md). Design sys
 - `.kiro/` holds Kiro's genuine specs, steering and hooks — keep it at the root.
 - `Screen App/` keeps only the two written design specs (`DARK-UI-SPEC.md`, `LIGHT-UI-SPEC.md`). The 25 AI-generated reference mockup PNGs they describe are not published (rights unconfirmed, unused by the build); the maintainer keeps them privately. Real-app screenshots are in `docs/design/actual-screenshots/`.
 - `site/`, `e2e-output/`, `node_modules/` and `dist/` are git-ignored build outputs.
-- The project is not yet a git repository; run `git init` and make the first commit yourself.
 
 ## Attribution
 
